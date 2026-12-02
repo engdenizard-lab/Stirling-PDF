@@ -1,3 +1,4 @@
+# Rebuild trigger: validate offline PDF merging in Windows portable package (2026-12-02)
 name: Experimental Windows Portable ZIP
 on:
   push:
