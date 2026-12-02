@@ -25,6 +25,10 @@ on:
       - 'frontend/src/editor/core/tools/RemovePages.tsx'
       - 'frontend/src/editor/core/tools/ReorganizePages.tsx'
       - 'frontend/src/editor/core/utils/localPdfPages*'
+      - 'frontend/src/editor/core/utils/localPdfMerge*'
+      - 'frontend/src/editor/core/hooks/tools/merge/**'
+      - 'frontend/src/editor/core/components/tools/merge/**'
+      - 'frontend/src/editor/core/tools/Merge.tsx'
   workflow_dispatch:
 permissions:
   contents: read
@@ -52,7 +56,7 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci --no-audit --no-fund
       - name: Run image crop regression tests
-        run: npx vitest run --project core src/editor/core/tools/pdfTextEditor/__tests__/ReplaceImageCommand.test.ts src/editor/core/tools/pdfTextEditor/__tests__/cropImagePixels.test.ts src/editor/core/tools/pdfTextEditor/__tests__/RotateImageByAngle.test.ts src/editor/core/tools/pdfTextEditor/__tests__/ocrPageScope.test.ts src/editor/core/utils/localPdfPages.test.ts
+        run: npx vitest run --project core src/editor/core/tools/pdfTextEditor/__tests__/ReplaceImageCommand.test.ts src/editor/core/tools/pdfTextEditor/__tests__/cropImagePixels.test.ts src/editor/core/tools/pdfTextEditor/__tests__/RotateImageByAngle.test.ts src/editor/core/tools/pdfTextEditor/__tests__/ocrPageScope.test.ts src/editor/core/utils/localPdfPages.test.ts src/editor/core/utils/localPdfMerge.test.ts
       - name: Prepare backend JAR, JLink runtime and desktop resources
         working-directory: .
         shell: pwsh
