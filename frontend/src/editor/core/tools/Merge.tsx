@@ -7,6 +7,8 @@ import MergeSettings from "@editor/components/tools/merge/MergeSettings";
 import MergeFileSorter from "@editor/components/tools/merge/MergeFileSorter";
 import { useMergeParameters } from "@editor/hooks/tools/merge/useMergeParameters";
 import { useMergeOperation } from "@editor/hooks/tools/merge/useMergeOperation";
+import { useLocalMergeOperation } from "@editor/hooks/tools/merge/useLocalMergeOperation";
+import { isTauri } from "@tauri-apps/api/core";
 import { useBaseTool } from "@editor/hooks/tools/shared/useBaseTool";
 import { BaseToolProps, ToolComponent } from "@editor/types/tool";
 import { useMergeTips } from "@editor/components/tooltips/useMergeTips";
@@ -19,6 +21,7 @@ import {
 const Merge = (props: BaseToolProps) => {
   const { t } = useTranslation();
   const mergeTips = useMergeTips();
+  const localMerge = isTauri();
 
   // File selection hooks for custom sorting
   const { fileIds, fileStubs } = useAllFiles();
@@ -27,7 +30,7 @@ const Merge = (props: BaseToolProps) => {
   const base = useBaseTool(
     "merge",
     useMergeParameters,
-    useMergeOperation,
+    localMerge ? useLocalMergeOperation : useMergeOperation,
     props,
     { minFiles: 2, ignoreViewerScope: true },
   );
@@ -143,7 +146,7 @@ const Merge = (props: BaseToolProps) => {
         content: (
           <MergeFileSorter
             onSortFiles={sortFiles}
-            disabled={!base.hasFiles || base.endpointLoading}
+            disabled={!base.hasFiles || (!localMerge && base.endpointLoading)}
           />
         ),
       },
@@ -158,7 +161,8 @@ const Merge = (props: BaseToolProps) => {
           <MergeSettings
             parameters={base.params.parameters}
             onParameterChange={base.params.updateParameter}
-            disabled={base.endpointLoading}
+            disabled={!localMerge && base.endpointLoading}
+            localMode={localMerge}
           />
         ),
       },
@@ -168,8 +172,10 @@ const Merge = (props: BaseToolProps) => {
       isVisible: !base.hasResults,
       loadingText: t("loading"),
       onClick: base.handleExecute,
-      endpointEnabled: base.endpointEnabled,
-      paramsValid: base.params.validateParameters(),
+      endpointEnabled: localMerge ? true : base.endpointEnabled,
+      allowOffline: localMerge,
+      showCloudBadge: localMerge ? false : undefined,
+      paramsValid: base.params.validateParameters() && (!localMerge || (!base.params.parameters.generateTableOfContents && !base.params.parameters.removeDigitalSignature)),
       disabledReason: isViewerMode ? "viewerMode" : undefined,
     },
     belowExecuteButton:
