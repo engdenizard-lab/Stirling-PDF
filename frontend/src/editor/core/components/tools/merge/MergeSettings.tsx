@@ -1,5 +1,5 @@
 import React from "react";
-import { Stack, Checkbox } from "@mantine/core";
+import { Stack, Checkbox, Text } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { MergeParameters } from "@editor/hooks/tools/merge/useMergeParameters";
 
@@ -10,17 +10,20 @@ interface MergeSettingsProps {
     value: MergeParameters[K],
   ) => void;
   disabled?: boolean;
+  localMode?: boolean;
 }
 
 const MergeSettings: React.FC<MergeSettingsProps> = ({
   parameters,
   onParameterChange,
   disabled = false,
+  localMode = false,
 }) => {
   const { t } = useTranslation();
 
   return (
     <Stack gap="md">
+      {localMode && <Text size="xs" c="dimmed">Mesclagem local: os PDFs permanecem neste computador. Índice automático e remoção de assinaturas não estão disponíveis neste modo. Assinaturas digitais existentes podem perder a validade ao mesclar documentos.</Text>}
       <Checkbox
         label={t(
           "merge.removeDigitalSignature.label",
@@ -33,7 +36,7 @@ const MergeSettings: React.FC<MergeSettingsProps> = ({
             event.currentTarget.checked,
           )
         }
-        disabled={disabled}
+        disabled={disabled || localMode}
       />
 
       <Checkbox
