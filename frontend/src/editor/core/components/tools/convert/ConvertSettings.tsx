@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { isLocalPdfConversion } from "@editor/utils/localPdfConversion";
 import { Stack, Text, Group, Divider, useMantineTheme } from "@mantine/core";
 import { Button } from "@editor/ui/Button";
 import { Icon } from "@editor/ui/Icon";
@@ -85,6 +86,7 @@ const ConvertSettings = ({
   const conversionStatus = useConversionCloudStatus();
 
   const isConversionAvailable = (fromExt: string, toExt: string): boolean => {
+    if (isLocalPdfConversion(fromExt, toExt)) return true;
     const conversionKey = `${fromExt}-${toExt}`;
 
     // In desktop SaaS mode, check combined availability (local OR SaaS)
