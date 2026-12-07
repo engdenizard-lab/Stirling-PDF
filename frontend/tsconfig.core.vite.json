@@ -16,6 +16,7 @@
   ],
   "include": [
     "src/editor/core/**/*",
-    "src/global.d.ts"
+    "src/global.d.ts",
+    "vite-env.d.ts"
   ]
 }
