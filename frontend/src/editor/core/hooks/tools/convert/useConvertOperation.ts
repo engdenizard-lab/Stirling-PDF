@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from "react";
 import apiClient from "@editor/services/apiClient";
+import { convertPdfLocally, isLocalPdfConversion } from "@editor/utils/localPdfConversion";
 import { useTranslation } from "react-i18next";
 import {
   validateConvertParameters,
@@ -285,6 +286,11 @@ export const convertProcessor = async (
   const parameters = withoutCrossFileAltText(rawParameters, selectedFiles);
   const processedFiles: File[] = [];
 
+  if (isLocalPdfConversion(parameters.fromExtension, parameters.toExtension)) {
+    const to = parameters.toExtension as "txt" | "png" | "jpg";
+    return { files: await convertPdfLocally(selectedFiles, to, parameters.imageOptions.dpi) };
+  }
+
   // Map PDF/X to use PDF/A endpoint
   const actualToExtension =
     parameters.toExtension === "pdfx" ? "pdfa" : parameters.toExtension;
@@ -368,6 +374,8 @@ export const convertEndpointFor = (
   toExtension: string,
 ): ToolEndpoint | undefined => {
   if (!fromExtension || !toExtension) return undefined;
+  // Offline conversions must not trigger backend readiness or credit checks.
+  if (isLocalPdfConversion(fromExtension, toExtension)) return undefined;
   const actualTo = toExtension === "pdfx" ? "pdfa" : toExtension;
   const url = getEndpointUrl(fromExtension, actualTo);
   return url && isToolEndpoint(url) ? url : undefined;
