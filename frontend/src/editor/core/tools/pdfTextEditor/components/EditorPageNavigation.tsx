@@ -66,7 +66,7 @@ export function EditorPageNavigation({ pageCount }: { pageCount: number }) {
       data-testid="pdf-editor-page-navigation" aria-label="Navegação entre páginas do PDF">
       <Tooltip label="Primeira página"><Button size="sm" variant="tertiary" accent="neutral"
         disabled={page <= 1} onClick={() => goTo(1)} aria-label="Primeira página"
-        leftSection={<Icon name="chevrons-left" size={18} />} /></Tooltip>
+        leftSection={<Icon name="chevron-first" size={18} />} /></Tooltip>
       <Tooltip label="Página anterior"><Button size="sm" variant="tertiary" accent="neutral"
         disabled={page <= 1} onClick={() => goTo(page - 1)} aria-label="Página anterior"
         leftSection={<Icon name="chevron-left" size={18} />} /></Tooltip>
@@ -82,7 +82,7 @@ export function EditorPageNavigation({ pageCount }: { pageCount: number }) {
         leftSection={<Icon name="chevron-right" size={18} />} /></Tooltip>
       <Tooltip label="Última página"><Button size="sm" variant="tertiary" accent="neutral"
         disabled={page >= pageCount} onClick={() => goTo(pageCount)} aria-label="Última página"
-        leftSection={<Icon name="chevrons-right" size={18} />} /></Tooltip>
+        leftSection={<Icon name="chevron-last" size={18} />} /></Tooltip>
     </Group>
   );
 }
