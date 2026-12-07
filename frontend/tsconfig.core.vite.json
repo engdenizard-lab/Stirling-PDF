@@ -2,8 +2,20 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "paths": {
-      "@editor/*": ["./src/editor/core/*"]
+      "@editor/*": [
+        "./src/editor/core/*"
+      ]
     }
   },
-  "exclude": ["src/editor/proprietary", "src/editor/desktop"]
+  "exclude": [
+    "src/editor/desktop/**",
+    "src/editor/proprietary/**",
+    "src/editor/cloud/**",
+    "src/editor/saas/**",
+    "src/processor/**"
+  ],
+  "include": [
+    "src/editor/core/**/*",
+    "src/global.d.ts"
+  ]
 }
