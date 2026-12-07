@@ -5,6 +5,7 @@ import { useAllFiles, useFileSelection } from "@editor/contexts/FileContext";
 import { useViewScopedFiles } from "@editor/hooks/tools/shared/useViewScopedFiles";
 import { detectFileExtension } from "@editor/utils/fileUtils";
 import { isImageFormat } from "@editor/utils/convertUtils";
+import { isLocalPdfConversion } from "@editor/utils/localPdfConversion";
 
 import { createToolFlow } from "@editor/components/tools/shared/createToolFlow";
 
@@ -39,6 +40,11 @@ const Convert = ({ onPreviewFile, onComplete, onError }: BaseToolProps) => {
 
   const convertParams = useConvertParameters();
   const convertOperation = useConvertOperation(convertParams.parameters);
+
+  const localConversion = isLocalPdfConversion(
+    convertParams.parameters.fromExtension,
+    convertParams.parameters.toExtension,
+  );
 
   const { enabled: endpointEnabled, loading: endpointLoading } =
     useEndpointEnabled(convertParams.getEndpointName());
@@ -161,7 +167,7 @@ const Convert = ({ onPreviewFile, onComplete, onError }: BaseToolProps) => {
             getAvailableToExtensions={convertParams.getAvailableToExtensions}
             selectedFiles={eligibleFiles}
             onSourceFormatSelected={handleSourceFormatSelected}
-            disabled={endpointLoading}
+            disabled={!localConversion && endpointLoading}
           />
         ),
       },
@@ -171,7 +177,9 @@ const Convert = ({ onPreviewFile, onComplete, onError }: BaseToolProps) => {
       loadingText: t("convert.converting", "Converting..."),
       onClick: handleConvert,
       isVisible: !hasResults,
-      endpointEnabled: endpointEnabled,
+      endpointEnabled: localConversion ? true : endpointEnabled,
+      allowOffline: localConversion,
+      showCloudBadge: localConversion ? false : undefined,
       paramsValid: convertParams.validateParameters(),
       testId: "convert-button",
     },
