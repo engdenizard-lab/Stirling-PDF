@@ -40,6 +40,7 @@ export function useTranslatedToolCatalog(): TranslatedToolCatalog {
             hiddenFromToolList:
               tool.hiddenFromToolList ||
               Boolean(
+                id !== "convert" &&
                 tool.endpoints?.length &&
                 !tool.endpoints.some(
                   (endpoint) => endpointStatus[endpoint] === true,

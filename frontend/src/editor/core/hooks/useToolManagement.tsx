@@ -62,7 +62,7 @@ export const useToolManagement = (): ToolManagementResult => {
         // self-hosted offline banner.
         .filter((id) => {
           const tool = baseRegistry[id];
-          return !!(tool?.component ?? tool?.link);
+          return id !== "convert" && !!(tool?.component ?? tool?.link);
         })
         .map((id) => ({
           id,
@@ -74,6 +74,11 @@ export const useToolManagement = (): ToolManagementResult => {
 
   const isToolAvailable = useCallback(
     (toolKey: string): boolean => {
+      // Convert has browser-local PDF → TXT/PNG/JPG implementations. The
+      // catalogue must not depend on Java for access to those formats; the
+      // individual backend-only conversions retain their own availability checks.
+      if (toolKey === "convert") return true;
+
       // Self-hosted offline check must come before the loading gate:
       // in self-hosted offline mode endpointsLoading stays true indefinitely
       // (health check never resolves), so checking it first would wrongly

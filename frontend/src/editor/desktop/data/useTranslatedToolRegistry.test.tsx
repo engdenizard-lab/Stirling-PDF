@@ -32,8 +32,11 @@ test("catalogue and search hide unavailable tools but keep conversions with a lo
   state.status = {};
   const { result, rerender } = renderHook(useTranslatedToolCatalog);
   expect(filterToolRegistryByQuery(result.current.regularTools, "")).toEqual(
-    [],
+    expect.arrayContaining([expect.objectContaining({ item: ["convert", expect.anything()] })]),
   );
+  state.status = { "pdf-to-img": false, "pdf-to-word": false };
+  rerender();
+  expect(filterToolRegistryByQuery(result.current.regularTools, "").map(({ item }) => item[0])).toEqual(["convert"]);
   state.status = {
     "merge-pdfs": true,
     "ocr-pdf": false,

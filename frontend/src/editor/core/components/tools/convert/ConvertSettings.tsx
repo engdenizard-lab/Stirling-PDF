@@ -103,6 +103,7 @@ const ConvertSettings = ({
   };
 
   const doesConversionUseCloud = (fromExt: string, toExt: string): boolean => {
+    if (isLocalPdfConversion(fromExt, toExt)) return false;
     return conversionStatus.cloudStatus[`${fromExt}-${toExt}`] || false;
   };
 

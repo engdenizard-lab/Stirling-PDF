@@ -46,8 +46,8 @@ const Convert = ({ onPreviewFile, onComplete, onError }: BaseToolProps) => {
     convertParams.parameters.toExtension,
   );
 
-  const { enabled: endpointEnabled, loading: endpointLoading } =
-    useEndpointEnabled(convertParams.getEndpointName());
+  const { enabled: endpointEnabled } =
+    useEndpointEnabled(localConversion ? "" : convertParams.getEndpointName());
 
   // Prevent reset immediately after operation completes (when consumeFiles auto-selects outputs)
   const skipNextSelectionResetRef = useRef(false);
@@ -167,7 +167,6 @@ const Convert = ({ onPreviewFile, onComplete, onError }: BaseToolProps) => {
             getAvailableToExtensions={convertParams.getAvailableToExtensions}
             selectedFiles={eligibleFiles}
             onSourceFormatSelected={handleSourceFormatSelected}
-            disabled={!localConversion && endpointLoading}
           />
         ),
       },

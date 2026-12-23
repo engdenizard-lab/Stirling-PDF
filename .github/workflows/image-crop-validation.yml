@@ -24,5 +24,9 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Run image replacement and crop tests
         run: npx vitest run --project core src/editor/core/tools/pdfTextEditor/__tests__/ReplaceImageCommand.test.ts src/editor/core/tools/pdfTextEditor/__tests__/cropImagePixels.test.ts
+      - name: Run offline conversion regression tests
+        run: npx vitest run --project core src/editor/core/hooks/useToolManagement.offline.test.tsx src/editor/core/utils/localPdfConversion.test.ts
+      - name: Run desktop catalogue regression tests
+        run: npx vitest run --project desktop src/editor/desktop/data/useTranslatedToolRegistry.test.tsx
       - name: Check core TypeScript
         run: npx tsc --noEmit -p tsconfig.core.vite.json

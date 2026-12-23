@@ -30,6 +30,12 @@ on:
       - 'frontend/src/editor/core/hooks/tools/merge/**'
       - 'frontend/src/editor/core/components/tools/merge/**'
       - 'frontend/src/editor/core/tools/Merge.tsx'
+      - 'frontend/src/editor/core/tools/Convert.tsx'
+      - 'frontend/src/editor/core/hooks/useToolManagement*'
+      - 'frontend/src/editor/core/hooks/tools/convert/**'
+      - 'frontend/src/editor/core/components/tools/convert/**'
+      - 'frontend/src/editor/core/utils/localPdfConversion*'
+      - 'frontend/src/editor/desktop/data/useTranslatedToolRegistry*'
       - 'frontend/src-tauri/**'
   workflow_dispatch:
 permissions:
@@ -58,6 +64,10 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Run editor regression tests
         run: npx vitest run --project core src/editor/core/tools/pdfTextEditor/__tests__/ReplaceImageCommand.test.ts src/editor/core/tools/pdfTextEditor/__tests__/cropImagePixels.test.ts src/editor/core/tools/pdfTextEditor/__tests__/RotateImageByAngle.test.ts src/editor/core/tools/pdfTextEditor/__tests__/ocrPageScope.test.ts src/editor/core/utils/localPdfPages.test.ts src/editor/core/utils/localPdfMerge.test.ts
+      - name: Run offline conversion regression tests
+        run: npx vitest run --project core src/editor/core/hooks/useToolManagement.offline.test.tsx src/editor/core/utils/localPdfConversion.test.ts
+      - name: Run desktop catalogue regression tests
+        run: npx vitest run --project desktop src/editor/desktop/data/useTranslatedToolRegistry.test.tsx
       - name: Prepare embedded Java runtime and backend
         working-directory: .
         shell: pwsh

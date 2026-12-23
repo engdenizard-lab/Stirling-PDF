@@ -595,7 +595,8 @@ export const convertFromApiParams = (
   const body = apiParams as unknown as Record<string, string | undefined>;
   const fromExtension = body.fromExtension ?? "";
   const toExtension = body.toExtension ?? "";
-  const endpoint = convertEndpointFor(fromExtension, toExtension);
+  const url = getEndpointUrl(fromExtension, toExtension === "pdfx" ? "pdfa" : toExtension);
+  const endpoint = url && isToolEndpoint(url) ? url : undefined;
   // Each reader reads only its own endpoint's fields; the runtime endpoint is just a string, so
   // readOptions is looked up per-endpoint (undefined when the pair has no reader).
   const readOptions = endpoint ? CONVERT_OPTION_READERS[endpoint] : undefined;
@@ -626,6 +627,9 @@ export const useConvertOperation = (parameters?: ConvertParameters) => {
   // Calculate current endpoint name for cloud detection
   const currentEndpointName = useMemo(() => {
     if (!parameters?.fromExtension || !parameters?.toExtension)
+      return undefined;
+
+    if (isLocalPdfConversion(parameters.fromExtension, parameters.toExtension))
       return undefined;
 
     // Map PDF/X to use PDF/A endpoint (same as in convertProcessor)
